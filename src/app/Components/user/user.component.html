@@ -1,0 +1,114 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+
+    <!-- LEFT FORM -->
+    <div class="col-lg-4">
+      <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-warning text-dark">
+          <h4 class="mb-0">Add / Update User</h4>
+        </div>
+
+        <div class="card-body">
+
+          <form>
+
+            <div class="mb-3">
+              <label class="form-label">User ID</label>
+              <input type="number" class="form-control" placeholder="Enter User ID">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" placeholder="Enter Full Name">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email ID</label>
+              <input type="email" class="form-control" placeholder="Enter Email">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" placeholder="Enter Password">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Mobile Number</label>
+              <input type="text" class="form-control" placeholder="Enter Mobile Number">
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-success w-50">Save</button>
+              <button type="reset" class="btn btn-secondary w-50">Reset</button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE CARDS -->
+    <div class="col-lg-8">
+
+      <div class="card shadow border-0 mb-3">
+        <div class="card-header bg-warning text-dark">
+          <h4 class="mb-0">User List</h4>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <!-- DYNAMIC CARD -->
+        <div class="col-md-6 col-lg-4" *ngFor="let user of userList; let i = index">
+          <div class="card user-card shadow-sm border-0">
+
+            <div class="card-header bg-dark text-white text-center">
+              <h5 class="mb-0">{{ user.fullName }}</h5>
+            </div>
+
+            <div class="card-body text-center">
+
+              <p>
+                <strong>Email:</strong><br>
+                {{ user.emailId }}
+              </p>
+
+              <p>
+                <strong>Mobile:</strong><br>
+                {{ user.mobileNo }}
+              </p>
+
+              <p>
+                <strong>Password:</strong><br>
+                ****** 
+              </p>
+
+              <div class="d-flex justify-content-between mt-3">
+                <button class="btn btn-primary btn-sm"
+                        (click)="onEdit(user)">
+                  Edit
+                </button>
+
+                <button class="btn btn-danger btn-sm"
+                        (click)="onDelete(user.userId, i)">
+                  Delete
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="col-12 text-center text-muted mt-3" *ngIf="userList.length === 0">
+          No Users Available
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

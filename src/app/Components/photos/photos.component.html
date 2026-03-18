@@ -1,0 +1,123 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+
+    <!-- LEFT FORM -->
+    <div class="col-lg-5">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">{{ isEditMode ? 'Update Photo' : 'Add Photo' }}</h4>
+        </div>
+
+        <div class="card-body">
+
+          <form (ngSubmit)="onSavephoto()">
+
+            <div class="mb-3">
+              <label class="form-label">Album ID</label>
+              <input type="number" class="form-control"
+                     [(ngModel)]="newPhoto.albumId"
+                     name="albumId" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Title</label>
+              <input type="text" class="form-control"
+                     [(ngModel)]="newPhoto.title"
+                     name="title" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Image URL</label>
+              <input type="text" class="form-control"
+                     [(ngModel)]="newPhoto.url"
+                     name="url" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Thumbnail URL</label>
+              <input type="text" class="form-control"
+                     [(ngModel)]="newPhoto.thumbnailUrl"
+                     name="thumbnailUrl" required>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-success w-50">
+                {{ isEditMode ? 'Update' : 'Submit' }}
+              </button>
+
+              <button type="button" (click)="resetForm()" class="btn btn-secondary w-50">
+                Reset
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT TABLE -->
+    <div class="col-lg-7">
+      <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+          <h4 class="mb-0">Photos List</h4>
+        </div>
+
+        <div class="card-body table-responsive">
+
+          <table class="table table-bordered table-striped table-hover align-middle text-center">
+
+            <thead class="table-primary">
+              <tr>
+                <th>Sr No</th>
+                <th>Title</th>
+                <th>Image</th>
+                <th>Thumbnail</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let photo of photoList; let i = index">
+                <td>{{ i + 1 }}</td>
+
+                <td class="text-start">{{ photo.title }}</td>
+
+                <td>
+                  <img [src]="photo.url" width="80" height="80" class="img-thumbnail">
+                </td>
+
+                <td>
+                  <img [src]="photo.thumbnailUrl" width="50" height="50" class="img-thumbnail">
+                </td>
+
+                <td>
+                  <button class="btn btn-primary btn-sm me-2"
+                          (click)="onEdit(photo)">
+                    <i class="bi bi-pencil-square"></i> Update
+                  </button>
+
+                  <button class="btn btn-danger btn-sm"
+                          (click)="onDelete(photo.id, i)">
+                    <i class="bi bi-trash"></i> Delete
+                  </button>
+                </td>
+              </tr>
+
+              <tr *ngIf="photoList.length === 0">
+                <td colspan="5" class="text-center text-muted">
+                  No Data Available
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<p>data-binding works!</p>
+<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Vitae assumenda eius necessitatibus. Temporibus quaerat explicabo accusantium expedita odit illo nam et, illum cupiditate suscipit totam, laborum aperiam, unde vel fugiat.</p>
+
+
+<table style="background-color: red;" (mouseenter)="mouseEnter()">
+    <tr>
+        <td>
+            <span>
+                {{courseName}}
+            </span>
+        </td>
+
+
+        <br>
+
+        <td>
+            <span>
+                {{currentDate}}
+            </span>
+        </td>
+
+        <td>
+            <input type="text" [value]="rollNo">
+        </td>
+
+        <td>
+            <input type="text" [minLength]="minTestLength">
+        </td>
+    </tr>
+
+
+    <tr>
+        <td>
+            {{rollNo}}
+        </td>
+
+        <td>
+            <input type="text" [(ngModel)] ="rollNo">
+        </td>
+
+    </tr>
+
+
+    <td>
+        <input type="checkbox" [(ngModel)]="isActive" >
+    </td>
+
+    <td>
+        {{isActive}}
+    </td>
+
+
+
+    <p>
+        <button (click)="showAlert()"> Angular </button>
+    </p>
+
+
+    <td>
+        <select (change)="onChangeCity()">
+            <option>PUNE</option>
+            
+            <option>MUMBAI</option>
+            <option>CHENNEI</option>
+            <option>HYDRABAD</option>
+        </select>
+    </td>
+</table>
